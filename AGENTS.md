@@ -23,3 +23,11 @@ processconcierge supervises child processes so nothing they start outlives them.
 - Libraries emit spans on the global tracer provider and never install one; only `internal/cli` sets up olly.
 - Run `go tool task format lint vet test smoke` before calling a change done. The tests start real processes; CI runs them on macOS, Linux and Windows, and Windows code is only proven there.
 - Releases: once CI passes on a merge to `main`, `auto-patch-release.yml` tags the next patch and publishes binaries for six platforms with GoReleaser. Bump minor or major by running that workflow by hand.
+
+## SonarCloud
+
+This repository is scanned by SonarCloud. The SonarCloud organization is `behaviorengineering`. The project key is `behaviorengineering_processconcierge`.
+
+SonarCloud uses Autoscan (automatic analysis) on `main` and on pull requests. The quality gate requires new-code security rating A.
+
+This repository has no `providers/switchyard` submodule, so the Switchyard `sonar.exclusions` entry does not apply.
